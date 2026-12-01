@@ -2,10 +2,9 @@
 import numpy as np
 
 
-# Fonction objectif : Rastrigin (minimum global = 0)
+# Fonction objectif : f(x) = -x² + 4x (maximum global = 4)
 def objective_function(x):
-    n = len(x)
-    return np.sum(x**2 - 10 * np.cos(2 * np.pi * x)) + 10 * n
+    return np.sum(-x**2 + 4 * x)
 
 
 # Algorithme Particle Swarm Optimization (PSO)
@@ -21,7 +20,7 @@ def pso(num_particles, num_iterations, w_min, w_max, c1, c2,
     pbest_val = np.array([objective_function(p) for p in pos])
 
     # Meilleure position globale (Gbest)
-    best = np.argmin(pbest_val)
+    best = np.argmax(pbest_val)
     gbest_pos = pbest_pos[best].copy()
     gbest_val = pbest_val[best]
 
@@ -50,11 +49,11 @@ def pso(num_particles, num_iterations, w_min, w_max, c1, c2,
             # Mise à jour de Pbest et Gbest
             val = objective_function(pos[i])
 
-            if val < pbest_val[i]:
+            if val > pbest_val[i]:
                 pbest_val[i] = val
                 pbest_pos[i] = pos[i].copy()
 
-                if val < gbest_val:
+                if val > gbest_val:
                     gbest_val = val
                     gbest_pos = pos[i].copy()
 
