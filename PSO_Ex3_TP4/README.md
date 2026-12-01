@@ -1,15 +1,14 @@
-
 # TP 4 – Exercice 3 : Optimisation par essaim de particules (PSO)
 
 ## Objectif
 
-Minimiser la fonction de **Rastrigin** à `n` variables avec l'algorithme PSO :
+Maximiser la fonction **f(x)** à `n` variables avec l'algorithme PSO :
 
 ```text
-f(x) = somme(xi² - 10*cos(2*pi*xi)) + 10*n
+f(x) = somme(-xi² + 4*xi)
 ```
 
-Le minimum global est `f(0, ..., 0) = 0`. La fonction possède plusieurs minima locaux, ce qui rend son optimisation difficile.
+Le maximum global est atteint en `x = (2, ..., 2)`, avec `f(2, ..., 2) = 4*n`. La fonction est concave et possède un unique maximum global.
 
 ## Principe de l'algorithme
 
@@ -39,17 +38,23 @@ Le minimum global est `f(0, ..., 0) = 0`. La fonction possède plusieurs minima 
 
 ```bash
 pip install numpy
-python ex3_pso.py
+python PSO_TD4_ex3.py
 ```
 
 ## Résultat obtenu (seed = 42)
 
-La meilleure valeur trouvée est d'environ **1.99**, contre une valeur initiale d'environ **31.24**. Cela montre que l'essaim améliore progressivement la solution, mais converge ici vers un minimum local au lieu du minimum global (0).
+La meilleure solution trouvée est approximativement :
+
+`[2.000000, 2.000003, 2.000000, 2.000003, 2.000006]`
+
+La meilleure valeur obtenue est proche de **20**, qui correspond au maximum global théorique pour `n = 5`.
+
+Cela montre que l'essaim converge vers la solution optimale de la fonction.
 
 ![Résultat de l'exécution du PSO](image.png)
 
 ## Fichiers
 
-- `ex3_pso.py` : code source de l'exercice.
+- `PSO_TD4_ex3.py` : code source de l'exercice.
 - `image.png` : capture du résultat obtenu.
 - `README.md` : documentation de l'exercice.
